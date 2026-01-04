@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3 uid="uid://dh5fnaelb1iid"]
+
+[ext_resource type="Script" uid="uid://dp51npsneeltp" path="res://objects/enemies/enemy_base.gd" id="1_gorme"]
+[ext_resource type="Texture2D" uid="uid://7er1fjeoldqv" path="res://objects/enemies/nme.png" id="2_rm00v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lpb7q"]
+size = Vector2(257, 257)
+
+[node name="Enemy" type="Node2D"]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_gorme")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_rm00v")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_lpb7q")
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+modulate = Color(0.9750199, 0, 0.059018143, 1)
+offset_left = -130.0
+offset_top = -172.0
+offset_right = 129.0
+offset_bottom = -145.0
+step = 1.0
+value = 100.0
+show_percentage = false
+
+[node name="Button" type="Button" parent="."]
+offset_left = -112.0
+offset_top = 137.0
+offset_right = 114.0
+offset_bottom = 181.0
+text = "ATTACK"
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

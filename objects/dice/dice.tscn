@@ -1,0 +1,40 @@
+[gd_scene load_steps=9 format=3 uid="uid://b8d7i8oyn5iqt"]
+
+[ext_resource type="Script" uid="uid://oh4pb4x8kqdd" path="res://objects/dice/dice.gd" id="1_yfas6"]
+[ext_resource type="Texture2D" uid="uid://yniw655rxryr" path="res://objects/dice/snowflake.png" id="2_4cemi"]
+[ext_resource type="Texture2D" uid="uid://c0d86vmtonox0" path="res://objects/dice/gingershield.png" id="3_qi5ur"]
+[ext_resource type="Texture2D" uid="uid://c2yrs727ymivw" path="res://objects/dice/cane.png" id="4_r5rc8"]
+[ext_resource type="Texture2D" uid="uid://dkx4kaum3q4bm" path="res://objects/dice/present.png" id="5_nxitv"]
+[ext_resource type="Texture2D" uid="uid://dtqyg172xfm8v" path="res://objects/dice/bg_white.png" id="5_r5rc8"]
+[ext_resource type="Texture2D" uid="uid://b3np65oypxlwm" path="res://objects/dice/cocoa.png" id="6_2fafb"]
+[ext_resource type="Texture2D" uid="uid://752emha25nqf" path="res://objects/dice/sleigh.png" id="6_68uhk"]
+
+[node name="Dice" type="Node2D"]
+scale = Vector2(0.25, 0.25)
+script = ExtResource("1_yfas6")
+snowflake = ExtResource("2_4cemi")
+gingershield = ExtResource("3_qi5ur")
+cane = ExtResource("4_r5rc8")
+present = ExtResource("5_nxitv")
+sled = ExtResource("6_68uhk")
+cocoa = ExtResource("6_2fafb")
+
+[node name="SelectedBorder" type="Sprite2D" parent="."]
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("5_r5rc8")
+
+[node name="Button" type="Button" parent="."]
+show_behind_parent = true
+offset_left = -140.0
+offset_top = -140.0
+offset_right = 140.0
+offset_bottom = 140.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_4cemi")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.05
+
+[connection signal="button_up" from="Button" to="." method="_on_dice_clicked"]
+[connection signal="timeout" from="Timer" to="." method="_on_roll_timer_timeout"]
